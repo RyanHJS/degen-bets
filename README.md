@@ -1,6 +1,6 @@
-# degen-bets
+# degen bets
 
-DGMBets is a project for learning how to forecast NBA games and test those forecasts against later results. Start by asking how many possessions each team will get, what each possession is worth, and how much the final score could vary.
+degen bets is a project for learning how to forecast NBA games and test those forecasts against later results. Start by asking how many possessions each team will get, what each possession is worth, and how much the final score could vary.
 
 This branch contains the design and lessons. You can work through them with a calculator, with $0 in subscriptions and no model training. The dashboard, forecast runs and performance records are planned work.
 
