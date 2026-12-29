@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DGMBets | NBA forecasting lessons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong class="name">DGM<span>Bets</span></strong>
+    <a href="#contents">Contents ↓</a>
+  </header>
+  <main>
+    <div class="lead">
+      <div>
+        <p class="label">NBA forecasting lessons</p>
+        <h1>When is 60%<br>a <em>pass?</em></h1>
+        <p>Will a guard score 20 points or more? Two forecasts average 60%. Only one clears the cutoff. Follow the numbers from projected minutes to the final decision.</p>
+        <a href="#agreement">See the agreement rule →</a>
+      </div>
+      <figure>
+        <figcaption>Chance of 20+ points <small>Fictional example</small></figcaption>
+        <div class="plot">
+          <div class="cutoff">60% cutoff</div>
+          <p>Formula <strong>64%</strong></p>
+          <div class="track"><div style="width: 64%"></div></div>
+          <p>Supervised <strong>56%</strong></p>
+          <div class="track"><div style="width: 56%"></div></div>
+        </div>
+        <div class="decision">Both must reach 60% <strong>PASS</strong></div>
+      </figure>
+    </div>
+    <div class="reading" id="contents">
+      <nav aria-label="Contents">
+        <p class="label">Contents</p>
+        <a href="#plan">Build plan</a>
+        <a href="#formula">Formula and simulation</a>
+        <a href="#supervised">Supervised forecasts</a>
+        <a href="#ledger">Prediction ledger</a>
+        <a href="#agreement">Agreement</a>
+      </nav>
+      <div>
+        <article id="plan">
+          <h2>Build plan</h2>
+          <p>Start with a calculator and a fictional game. The dashboard and forecast record are planned work. Each lesson gives you a calculation or decision you can check before building software.</p>
+          <h3>What will the board show?</h3>
+          <p>Group games by tip time in Vancouver for today and the next two dates. Show when each source last answered. A successful check can find an empty schedule. A failed check leaves the schedule uncertain.</p>
+          <p>Open a game to compare both scores, the home margin, total and win probabilities. Each roster includes unavailable players. Keep an unknown status separate from an unavailable estimate. A projection of zero points means something different from either.</p>
+          <h3>What has to come first?</h3>
+          <ol>
+            <li>Save dated snapshots of schedules, rosters, status reports and past box scores. Replay only what arrived by the forecast cutoff.</li>
+            <li>Build the board from snapshots. Run the formula and a supervised model separately on the same information. Reconcile player minutes and scoring with team estimates.</li>
+            <li>Record each forecast before tipoff. Use later results to measure errors and test the shortlist rule. Keep paper picks disabled until that evidence supports the rule.</li>
+            <li>Pair any future paper pick with a fresh quote for the same event. Start with manual quotes. Automated updates depend on source permissions and a free request allowance.</li>
+          </ol>
+          <p>Show each quote with its line, price, source and capture time. Compare scores in points and probabilities in percentage points. Later tests can check whether earlier price changes improve a forecast, using only changes known at the cutoff.</p>
+          <details>
+            <summary>Home projects to win by 5.1 points. How far is that above a spread of home −4.5?</summary>
+            <p>Add the signed spread to the home margin. The result is 5.1 − 4.5 = 0.6 points. You still need a distribution of possible margins to estimate the chance of covering.</p>
+          </details>
+          <footer><a href="../docs/plan.md">Full branch plan (Markdown)</a><a href="#contents">Contents ↑</a></footer>
+        </article>
+
+        <article id="formula">
+          <h2>Formula and simulation</h2>
+          <p>A guard scored 180 points in 240 minutes in a similar role. That gives you 0.75 points per minute. At 32 minutes he projects to score 24 points. A teammate returns and cuts his time to 28 minutes. Now you expect 21.</p>
+          <h3>Adjust for the matchup</h3>
+          <p>Suppose you expect 102 possessions per team against a typical 100. Multiply by 1.02 for pace. Comparable guards score 4% less per possession against this defense, so multiply by 0.96. Using defense per possession keeps you from counting pace twice.</p>
+          <p class="math">32 × 0.75 × 1.02 × 0.96 ≈ 23.5 points</p>
+          <p>Allocate 240 regulation minutes per team across the lineup. The guard’s points already count toward the team score. For rebounds, estimate the available misses. For assists, consider how often teammates make their shots.</p>
+          <h3>Simulate the whole game</h3>
+          <p>At 102 possessions, 1.15 points per possession gives the home team 117.30 points. At 1.10, the visitors get 112.20. Subtract for a home margin of +5.10. Add for a total of 229.50.</p>
+          <p>How often does home win by five or more? Draw a lineup, minutes and a shared pace for each possible game. Use past forecast errors to estimate variation. Credit baskets to players on the court and grade every question on the same row.</p>
+          <table>
+            <caption>Four equally likely practice games</caption>
+            <thead><tr><th scope="col">Home</th><th scope="col">Away</th><th scope="col">Guard</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              <tr><td>121</td><td>112</td><td>28</td><td>233</td></tr>
+              <tr><td>119</td><td>117</td><td>25</td><td>236</td></tr>
+              <tr><td>110</td><td>103</td><td>19</td><td>213</td></tr>
+              <tr><td>108</td><td>114</td><td>21</td><td>222</td></tr>
+            </tbody>
+          </table>
+          <p>Home wins three of four games, or 75%. Away wins 25%. Home covers −4.5 twice. The second win comes by just two points.</p>
+          <p>The guard exceeds 22.5 points and the total exceeds 228.5 in the same two games. Multiplying their separate 50% frequencies gives 25%, half the observed joint frequency. Those outcomes share baskets. Four rows show the arithmetic. Check real forecasts against later games.</p>
+          <details>
+            <summary>How many whole minutes put the adjusted projection above 22.5?</summary>
+            <p>The adjusted rate is 0.75 × 1.02 × 0.96 = 0.7344. At 30 minutes the projection is 22.032. At 31 it reaches 22.7664. The first whole minute above the line is 31.</p>
+          </details>
+          <footer><a href="../docs/formula.md">Formula notes (Markdown)</a><a href="#contents">Contents ↑</a></footer>
+        </article>
+
+        <article id="supervised">
+          <h2>Supervised forecasts</h2>
+          <p>At 5 p.m. you project 32 minutes for the guard. A teammate is questionable. By tipoff the teammate returns. The guard plays 27 minutes and scores 19 points. Which numbers can you give a model at 5 p.m.?</p>
+          <h3>Keep the answer out of the inputs</h3>
+          <p>Use one row per player, game and cutoff. The inputs, called <strong>features</strong>, include projected minutes and the earlier status. For a points model the answer, or <strong>label</strong>, is 19. A minutes model would use 27 as its label. Giving the points model those actual minutes leaks future information.</p>
+          <p>For a home win, use a game row and label it 1 for a win or 0 for a loss. Logistic regression learns how much to weight inputs such as rest advantage and converts the weighted sum into a probability.</p>
+          <p>A decision tree can split players by projected minutes and then by teammate availability. Boosting fits successive trees to reduce the errors left by earlier ones. A prediction can start at 18, gain four points for minutes and lose one for the lineup, ending at 21. LightGBM and XGBoost are two libraries for fitting boosted trees.</p>
+          <h3>Compare with a rolling average</h3>
+          <p>Start with the guard’s average over the last ten games. Exclude tonight’s game. If you train a model, fit it on October through December, tune settings on January and freeze them before testing on February games. Running the fitted model on new inputs is called inference.</p>
+          <p>The <a href="https://huggingface.co/cbratkovics/nba-stat-predictor">cbratkovics/nba-stat-predictor model card on Hugging Face</a> describes three pretrained LightGBM models. Each uses 23 inputs. Twelve cover rolling averages of points, rebounds, assists and minutes over 5, 10 and 20 games. Four cover season averages, four describe schedule and context, and three cover prior games against the opponent.</p>
+          <p>Those inputs omit tonight’s projected minutes. A rotation change can move the formula while the pretrained estimate stays fixed. The model estimates points, rebounds and assists for a player who appears. Estimating the chance of reaching 20 points takes another step.</p>
+          <p>Verify the model revision, training cutoff, feature order and missing values against a reference row before comparison. If verification fails, mark the method unavailable. Compare forecasts on the same later games and count missing forecasts. Selecting only players who actually played ten minutes introduces information you lack before tipoff.</p>
+          <details>
+            <summary>Which forecast has lower mean absolute error? The model misses by 5 and 1 points. The average misses by 2 and 3.</summary>
+            <p>The rolling average wins on these two examples. Its mean absolute error is (2 + 3) ÷ 2 = 2.5 points. The model’s is (5 + 1) ÷ 2 = 3 points. Repeat on a larger set of untouched games.</p>
+          </details>
+          <footer><a href="../docs/supervised.md">Model notes and sources (Markdown)</a><a href="#contents">Contents ↑</a></footer>
+        </article>
+
+        <article id="ledger">
+          <h2>Prediction ledger</h2>
+          <p>Suppose tipoff is 03:00 UTC on January 16. You freeze the inputs at 02:30. An injury report published at 02:25 arrives at 02:32. The forecast has to stand on what you had at 02:30.</p>
+          <h3>Save the sequence</h3>
+          <p>Give the game, player and each entry a stable ID. Record full dates and time zones, publication and receipt times, and the source of each snapshot. Save the inputs behind projected minutes, the method version and any simulation seed. Log failed checks alongside the last successful check.</p>
+          <table>
+            <caption>Fictional record for 20+ points, including overtime</caption>
+            <thead><tr><th scope="col">Entry</th><th scope="col">What happened</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Forecast</th><td>Formula 64%, supervised 56%.</td></tr>
+              <tr><th scope="row">Shortlist</th><td>PASS. One estimate falls below 60%.</td></tr>
+              <tr><th scope="row">Paper pick</th><td>PASS. The event missed the shortlist.</td></tr>
+              <tr><th scope="row">Result</th><td>The guard scores 19. The forecasted event misses.</td></tr>
+              <tr><th scope="row">Correction</th><td>An official correction raises his score to 20. The event hits.</td></tr>
+            </tbody>
+          </table>
+          <p>Link a correction to the original result and preserve both. Ignore an identical retry. Flag conflicting versions of the same ID for review. The correction changes the forecast scores. The earlier PASS still records the decision you made.</p>
+          <h3>Count the games you skipped</h3>
+          <p>Start with all eligible games. Count missing forecasts, pending results and voids separately. Grade every settled forecast, including passes. Only settled picks belong in the pick hit rate. A player who enters and scores zero misses 20+. No appearance voids this example.</p>
+          <p>For later training, pair frozen inputs with results and corrections received by the training date. Keep a quote’s price, source and capture time with the original decision. A closing price can arrive hours too late.</p>
+          <details>
+            <summary>What if the 02:32 report rules the guard out and he never plays?</summary>
+            <p>Append the report and a void result. Keep the 02:30 forecast and PASS. Exclude the void from the hit rate and any training set conditional on playing.</p>
+          </details>
+          <footer><a href="../docs/ledger.md">Ledger notes and sources (Markdown)</a><a href="#contents">Contents ↑</a></footer>
+        </article>
+
+        <article id="agreement">
+          <h2>When two models agree</h2>
+          <p>Ask both methods the same question at the same cutoff. Will this guard score at least 20 points if he plays? Count overtime. Exactly 20 qualifies. Over 20.5 would require 21.</p>
+          <h3>Turn points into chances</h3>
+          <p>Use the simple 24-point projection before matchup adjustments. For each comparable earlier forecast after training, subtract the forecast from the actual score. This difference is a <strong>residual</strong>. Add each residual to 24 and count the scores that reach 20.</p>
+          <p>Suppose 64 of 100 residuals are at least −4. The formula gives 64%. A supervised estimate of 22 needs residuals of at least −2. If 56 of its own 100 qualify, it gives 56%. Without comparable errors, leave the probability unavailable.</p>
+          <h3>Average or require both?</h3>
+          <p>An ensemble can give each forecast half the weight. A consensus rule can require each forecast to reach 60% on its own. Keep the models separate from the price and each other. Even so, both can miss when the coach cuts minutes.</p>
+          <table>
+            <caption>Two shortlist rules at a fictional 60% cutoff</caption>
+            <thead><tr><th scope="col">Estimates</th><th scope="col">Mean</th><th scope="col">Mean rule</th><th scope="col">Both</th></tr></thead>
+            <tbody>
+              <tr><td>64%, 56%</td><td>60%</td><td>Shortlist</td><td>PASS</td></tr>
+              <tr><td>61%, 61%</td><td>61%</td><td>Shortlist</td><td>Shortlist</td></tr>
+              <tr><td>58%, 54%</td><td>56%</td><td>PASS</td><td>PASS</td></tr>
+            </tbody>
+          </table>
+          <p>Record the average even on a PASS. Missing either method also forces a consensus PASS. A shortlist can stand without a price. A paper pick requires a fresh quote for the same event and both methods to favor that side after costs.</p>
+          <h3>Test the rule on later games</h3>
+          <p>After collecting residuals, use a later validation period. Check calibration by counting how often events near 60% occur. Report the sample size. For the Brier score, average the squared differences between each probability and its outcome of 1 or 0. A 60% forecast scores 0.16 on a hit and 0.36 on a miss. Lower is better.</p>
+          <p>If seven of ten shortlisted events hit among 100 eligible settled events, hit rate is 70% and coverage is 10%. Freeze the cutoff and weights before a final test on untouched games. Keep every forecast for a game in the same period.</p>
+          <details>
+            <summary>At 72% and 48%, which rule shortlists the event? What happens at decimal odds of 1.60?</summary>
+            <p>The mean reaches 60%. Consensus passes because 48% falls short. At 1.60, break-even is 1 ÷ 1.60 = 62.5%. Even using the mean, the expected net per dollar is 0.60 × $1.60 − $1 = −$0.04 before costs. Record PASS for the paper pick.</p>
+          </details>
+          <footer><a href="../docs/agreement.md">Agreement notes (Markdown)</a><a href="#contents">Contents ↑</a></footer>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
