@@ -76,7 +76,7 @@ The author used regular-season games with at least ten actual minutes for traini
 | At least ten minutes played with ten-game and season averages available | 22,244 | 4.764 | 4.908 |
 | Broader replay with a box score and ten-game baseline, including shorter appearances | 26,031 | 4.864 | 4.679 |
 
-The ten-game average had lower error on all three targets in the broader replay. You cannot know actual minutes at tipoff. Define eligibility using pregame information, compare methods on the same rows, and report missed forecasts. Track absences separately for projections conditional on playing. These are the author's results. DGMBets still needs its own [forecast ledger](ledger.md).
+The ten-game average had lower error on all three targets in the broader replay. You cannot know actual minutes at tipoff. Define eligibility using pregame information, compare methods on the same rows, and report missed forecasts. Track absences separately for projections conditional on playing. These are the author's results. degen bets still needs its own [forecast ledger](ledger.md).
 
 ## What would make a local replay credible?
 

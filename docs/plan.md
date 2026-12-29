@@ -1,8 +1,8 @@
-# DGMBets build plan
+# degen bets build plan
 
-[Reading guide](../README.md) · [Branch order](#branch-order) · [Evidence](#evidence) · [Branch review](#branch-review)
+[Branch order](#branch-order) · [Evidence](#evidence) · [Branch review](#branch-review)
 
-The `learnings` branch documents the proposed system. All implementation paths and checks below describe future work. Start with a $0 subscription budget. The first forecast needs only pregame observations and arithmetic.
+The `learnings` branch contains the lessons in `docs/`. The `frontend` branch adds the offline site. The NBA board and forecast methods are planned work. Start with a $0 subscription budget. The first forecast needs only pregame observations and arithmetic.
 
 ## From lessons to the NBA board
 
@@ -18,17 +18,17 @@ List every rostered player on both teams, including unavailable players. Show st
 
 Start from `learnings` for the site and the first snapshots. Both forecast methods share frozen inputs and run independently. Start with the formula so the first working forecast requires no model file.
 
-| Proposed branch | Requires | Proposed path and acceptance check |
+| Branch | Requires | Path and acceptance check |
 | --- | --- | --- |
 | `frontend` | `learnings` | `frontend/index.html` · Open the static learning site offline. Follow every lesson link, read the tables and return to the index. |
 | `snapshots` | `learnings` | `data/snapshots/` · Replay a dated schedule, rosters, status reports and earlier box scores. Reject observations received after the cutoff. |
 | `board` | `frontend`, `snapshots` | `frontend/board/` · Navigate all three Vancouver dates and open a matchup. Check a tip near midnight, an empty date and a failed refresh. |
-| `formula` | `snapshots` | `forecast/formula/` · Recompute one game by hand. Replay the [simulation](formula.md) with the same seed and verify both win probabilities sum to one. |
+| `formula` | `snapshots` | `forecast/formula/` · Recompute one game by hand. Replay the simulation in `docs/formula.md` with the same seed and verify both win probabilities sum to one. |
 | `players` | `formula` | `forecast/players/` · Reconcile both rosters by player ID. Check the projections for a starter, a bench player and a player ruled out. |
-| `supervised` | `snapshots` | `forecast/supervised/` · Run [baselines and a compatible pretrained model](supervised.md) on the same held-out games. With a missing or unverified model, publish only the available methods. |
-| `ledger` | `snapshots` | `records/` · [Append a forecast](ledger.md), retry the write, then append a result and a correction. Reproduce the original forecast and the revised record. |
+| `supervised` | `snapshots` | `forecast/supervised/` · Run baselines and a compatible pretrained model described in `docs/supervised.md` on the same held-out games. With a missing or unverified model, publish only the available methods. |
+| `ledger` | `snapshots` | `records/` · Append a forecast as described in `docs/ledger.md`, retry the write, then append a result and a correction. Reproduce the original forecast and the revised record. |
 | `methods-records` | `board`, `players`, `supervised`, `ledger` | `frontend/methods/` and `frontend/records/` · Trace one displayed projection to its method, inputs and cutoff. Rebuild the records from ledger entries with no market feed. |
-| `agreement` | `methods-records` | `decisions/shortlist/` · Apply the [agreement rules](agreement.md) to the same event and threshold at the same cutoff. Verify that a candidate can qualify without a price and a missing method forces PASS. |
+| `agreement` | `methods-records` | `decisions/shortlist/` · Apply the agreement rules in `docs/agreement.md` to the same event and threshold at the same cutoff. Verify that a candidate can qualify without a price and a missing method forces PASS. |
 | `markets` | `snapshots` | `markets/` · Start with a timestamped manual quote. Verify side, line, settlement rules and freshness. Suppress the comparison for a mismatch. |
 | `paper-picks` | `agreement`, `markets` | `decisions/picks/` · Record each paper pick or PASS and its reason. A missing or stale price must yield PASS even for a shortlisted event. |
 | `joint` | `agreement` | `decisions/joint/` · Optional. Count two or three legs winning together in the same simulation draws. Withhold the estimate if dependence lacks support. |
