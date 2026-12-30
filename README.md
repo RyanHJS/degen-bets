@@ -16,6 +16,14 @@ The lab presents the saved V1 research and interactive forecast exercises. Read 
 
 The [learning notebooks](board/experiments/index.html) contain fictional, self-contained examples with inline comments, saved charts, static previews, and runnable downloads. The [notebook reproduction guide](board/experiments/README.md) lists the optional Python dependencies. The [V1 research findings](docs/forecast-lab-research.md) distinguish imitation, real winners, and evaluation limitations.
 
+## Generate a fresh local forecast report
+
+A fresh clone can open the notebook previews immediately. The report link opens a generation guide until you build local outputs. Provider captures and generated forecasts are excluded from Git.
+
+Use Python 3.11, then follow the [acquisition and forecast commands](scripts/README.md). The fetch command can acquire public score history without private input files, credentials, or API keys. Store each new acquisition outside `board/` in its own new directory. Generation writes the report, paired score draws, and calibration diagnostics under `board/data/`. The server serves that dedicated public directory and the notebooks, without exposing snapshot folders.
+
+The example commands use a frozen December 30, 2026 cutoff. For a later slate, change both the cutoff and requested dates. Fetching after a game's tip cannot recover an original pregame quote. Preserve an acquired snapshot to reproduce its inputs later.
+
 ## Read the original lessons
 
 Double-click [frontend/index.html](frontend/index.html) in your local checkout to open the lessons offline. Keep `style.css` beside it. Use Contents to jump to a lesson and expand each exercise to see the answer.

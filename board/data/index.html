@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generate a local forecast report | Forecast lab</title>
+<style>body{max-width:850px;margin:48px auto;padding:0 24px;font:18px/1.6 system-ui;color:#18231e;background:#f6f4ed}a{color:#145c42}pre{font-size:14px;overflow:auto;background:white;padding:20px}code{font-size:.85em}.ready{padding:18px;background:#e0ecdf}</style>
+<nav><a href="../index.html">Back to the forecast lab</a> · <a href="../experiments/index.html">Self-contained notebooks</a></nav>
+<h1>Generate the report on your computer</h1>
+<p>The public repository includes code and fictional teaching notebooks. The forecast report and provider data stay local. A new clone starts with this page so the report link remains usable before data acquisition.</p>
+<div id="available" hidden class="ready"></div>
+<h2>Build local outputs</h2>
+<p>Use Python 3.11. Run these commands from the repository root. Acquisition makes public data requests and requires a new snapshot directory. Change the cutoff and requested dates together for a new slate.</p>
+<pre>python3.11 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements.txt
+.venv/bin/python scripts/fetch.py --out ../snapshot-NEW --cutoff 2026-12-30 --dates 20261229 20261230 20261231
+OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/forecast.py build --snapshot ../snapshot-NEW --cutoff 2026-12-30 --dates 2026-12-30 2026-12-31 --output board/data/games.json
+python3 serve-board.py --port 8765</pre>
+<p>Reload this page after generation. Available local reports and JSON downloads will appear above. The repository's <code>scripts/README.md</code> explains input timing, optional historical lines, model limits, and the replay check.</p>
+<p>Raw snapshots belong outside <code>board/</code>. The server serves only <code>board/</code>. Generated JSON and reports are ignored by Git. The independent error distribution is a labeled proxy when matching historical market errors are unavailable. Missing data does not establish a zero adjustment or a betting edge.</p>
+<script>
+const available = document.getElementById('available');
+for (const [path, label] of [['forecasts.html', 'Open the generated forecast report'], ['games.json', 'Download the generated game inputs and draws']]) {
+  fetch(path, {method: 'HEAD', cache: 'no-store'}).then(response => {
+    if (!response.ok) return;
+    const paragraph = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = path;
+    link.textContent = label;
+    paragraph.append(link);
+    available.append(paragraph);
+    available.hidden = false;
+  }).catch(() => {});
+}
+</script>
+</html>
