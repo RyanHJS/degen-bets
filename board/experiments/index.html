@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning notebooks | Forecast lab</title>
+<style>body{max-width:850px;margin:48px auto;padding:0 24px;font:18px/1.6 system-ui;color:#18231e;background:#f6f4ed}a{color:#145c42}article{padding:20px 0;border-top:1px solid #bcc8bf}code{font-size:.9em}li{margin:8px 0}</style>
+<nav><a href="../index.html">Back to the forecast lab</a></nav>
+<h1>Learn by changing the calculation</h1>
+<p>These lessons use fictional inputs. They run without data downloads, accounts, or network requests. Saved previews show the output. Download a notebook to edit a setting and rerun it in Jupyter.</p>
+<article>
+<h2>1. Simulate paired scores</h2>
+<p>Turn possessions and scoring rates into expected scores. Draw hypothetical games and see why shared variation affects totals differently from margins.</p>
+<p><a href="score_scenarios.html">Read the saved preview</a> · <a download href="score_scenarios.ipynb">Download the runnable notebook</a></p>
+</article>
+<article>
+<h2>2. Fit a forecast and preserve a holdout</h2>
+<p>Fit a small ridge model, select its penalty on validation games, and measure its frozen choice on later fictional games.</p>
+<p><a href="learn_forecast_fit.html">Read the saved preview</a> · <a download href="learn_forecast_fit.ipynb">Download the runnable notebook</a></p>
+</article>
+<h2>Run a lesson</h2>
+<ol><li>Use an existing Python environment with Jupyter, NumPy, pandas, and Matplotlib.</li><li>Open the downloaded <code>.ipynb</code> in JupyterLab or a notebook editor.</li><li>Choose <strong>Run &gt; Run All Cells</strong>.</li><li>Change one input setting, then run all cells again.</li></ol>
+<p>To reproduce these saved previews, run <code>python3 board/experiments/build_lessons.py</code> with nbformat, nbclient, nbconvert, and an available Python 3 notebook kernel.</p>
+<p>Scenario frequencies and fictional holdout results are teaching outputs. They are not calibrated NBA probabilities or evidence of a betting edge.</p>
+</html>

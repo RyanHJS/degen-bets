@@ -2,9 +2,25 @@
 
 degen bets is a project for learning how to forecast NBA games and test those forecasts against later results. Start by asking how many possessions each team will get, what each possession is worth, and how much the final score could vary.
 
+## Open the forecast lab
+
+From the repository root, run:
+
+```sh
+python3 serve-board.py --port 8765
+```
+
+Open `http://127.0.0.1:8765/` in your browser. The server listens on this computer only and serves the dedicated `board/` directory. Stop it with **Ctrl+C**. Use another port if 8765 is already in use. This command needs only Python's standard library.
+
+The lab presents the saved V1 research and interactive forecast exercises. Read each result's input timing, sample size, and limitations. Saved study findings do not establish a repeatable betting edge.
+
+The [learning notebooks](board/experiments/index.html) contain fictional, self-contained examples with inline comments, saved charts, static previews, and runnable downloads. The [notebook reproduction guide](board/experiments/README.md) lists the optional Python dependencies. The [V1 research findings](docs/forecast-lab-research.md) distinguish imitation, real winners, and evaluation limitations.
+
+## Read the original lessons
+
 Double-click [frontend/index.html](frontend/index.html) in your local checkout to open the lessons offline. Keep `style.css` beside it. Use Contents to jump to a lesson and expand each exercise to see the answer.
 
-You can work through the lessons with a calculator, with $0 in subscriptions and no model training. The dashboard, forecast runs and performance records are planned work.
+You can work through the original lessons with a calculator, with $0 in subscriptions and no model training.
 
 ## Reading order
 
