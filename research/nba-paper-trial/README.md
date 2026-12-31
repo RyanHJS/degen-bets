@@ -49,3 +49,40 @@ hermes cron list
 ```
 
 Hermes runs the quote collector every 15 minutes, with no model call. It stores observations under the profile's `nba-paper-trial` directory. Use `hermes cron runs` to check execution. Use `hermes cron pause <job-id>` to pause it. A move that crosses the threshold and reverses between polls can go unobserved. Hermes can read the log for on-demand summaries. The script has no sportsbook account integration.
+
+## Capture Stat Desk forecasts and compare books
+
+Run a single capture with Python 3.11. Omit the date to check today's and tomorrow's Eastern slates.
+
+```sh
+python3 slate.py --state /tmp/nba-slate-review --date 20261231
+```
+
+The state directory contains `forecasts.jsonl`, `quotes.jsonl`, and `latest.json`. Quotes retain the first observed line and price per game, book, source, and market. ESPN also supplies the book opener where available. The review uses an ESPN opener for DraftKings and the first observed line when an opener is unavailable. Quote timestamps are observation times. The Odds API also supplies its market update time.
+
+The default moneyline screen requires a Stat Desk win probability at least three percentage points above the price's break-even probability. Change the threshold with `--min-edge`. Projected spread margins are in points. Two-leg moneyline examples use different games at the same book and multiply the individual prices and probabilities. Check any ticket against the actual combined quote. These screens are research inputs for the paper trial.
+
+Without a key, the review uses ESPN's DraftKings feed. Set `NBA_ODDS_API_KEY` in the job's private environment to add DraftKings, FanDuel, BetMGM, Caesars, and theScore Bet through The Odds API. Use `--books` to change that list. Check your provider quota before setting the cadence. Quotes older than 30 minutes according to the provider's update timestamp are skipped.
+
+For Hermes, install the slate script, its monitor dependency, and the wrapper in the profile scripts directory. The original spread-only job and the slate review have separate state directories.
+
+```sh
+install -m 700 monitor.py "$HOME/.hermes/scripts/monitor.py"
+install -m 700 slate.py "$HOME/.hermes/scripts/nba-slate.py"
+install -m 700 nba-slate-review.sh "$HOME/.hermes/scripts/nba-slate-review.sh"
+bash "$HOME/.hermes/scripts/nba-slate-review.sh"
+hermes cron create '*/15 * * * *' --name nba-slate-review \
+  --script nba-slate-review.sh --no-agent --deliver local --catch-up off
+```
+
+For system cron, use the same wrapper with an absolute path. The wrapper serializes polls with `flock`. Hermes can read `nba-paper-trial/slate/latest.json` in the profile directory for on-demand reports. A live multi-book check requires a provider key.
+
+## Settle the spread paper trial
+
+Point the grader at the spread-only monitor's observation log. It fetches ESPN final scores and reports wins, losses, pushes, pending games, and ROI. It uses the first trigger for each game and calculates returns at $10 per pick. Book openers and first-observed reference lines each have their own result group.
+
+```sh
+python3 settle.py "$HOME/.hermes/nba-paper-trial/observations.jsonl"
+```
+
+Use the DraftKings book-opener group to track the 200-game trial. The slate review's current moneyline and parlay screens are separate from this spread settlement report.

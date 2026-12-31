@@ -43,7 +43,7 @@ def quote_pair(home, away):
     return [str(point) for point in points], prices
 
 
-def espn_quotes(day):
+def espn_quotes(day, include_moneylines=False):
     board, _ = read_json(BOARD, {'dates': day, 'limit': 100})
     games = [game for game in board.get('events', [])
              if game['competitions'][0]['status']['type']['state'] == 'pre'
@@ -74,10 +74,19 @@ def espn_quotes(day):
             except (KeyError, ArithmeticError, TypeError, ValueError):
                 errors.append(f'ESPN {gid} {key}: missing or invalid opener/current spread')
                 continue
+            moneylines = None
+            if include_moneylines:
+                try:
+                    values = [int(book[f'{side}TeamOdds']['current']['moneyLine']['american'])
+                              for side in ('home', 'away')]
+                    if all(abs(value) >= 100 for value in values):
+                        moneylines = values
+                except (KeyError, TypeError, ValueError):
+                    pass
             rows.append(dict(event=gid, tip=game['date'], teams=[teams['home'], teams['away']],
                              book=key, source='espn', observed_at=observed.isoformat(),
                              opening=opening, opening_prices=opening_prices,
-                             opening_basis='book opener', line=current, prices=prices))
+                             opening_basis='book opener', line=current, prices=prices, moneylines=moneylines))
         return rows, errors
 
     with ThreadPoolExecutor(max_workers=5) as pool:
